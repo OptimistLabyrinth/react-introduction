@@ -127,7 +127,7 @@ return users.map(u => <UserCard user={u} />);`}</code>
 
       <div className="demo-area">
         <h3 className="demo-title">실습: JSONPlaceholder API 호출</h3>
-        <p style={{ marginBottom: '20px', color: '#a0a0a0' }}>
+        <p style={{ marginBottom: '20px', color: 'var(--text-muted)' }}>
           버튼을 클릭하면 <code>https://jsonplaceholder.typicode.com/users</code> API를 호출합니다.
         </p>
 
@@ -153,8 +153,8 @@ return users.map(u => <UserCard user={u} />);`}</code>
             <div style={{
               width: '40px',
               height: '40px',
-              border: '4px solid #0f3460',
-              borderTop: '4px solid #e94560',
+              border: '4px solid var(--border-color)',
+              borderTop: '4px solid var(--accent-color)',
               borderRadius: '50%',
               margin: '0 auto',
               animation: 'spin 1s linear infinite'
@@ -162,7 +162,7 @@ return users.map(u => <UserCard user={u} />);`}</code>
             <style>
               {`@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}
             </style>
-            <p style={{ marginTop: '15px', color: '#a0a0a0' }}>API 호출 중...</p>
+            <p style={{ marginTop: '15px', color: 'var(--text-muted)' }}>API 호출 중...</p>
           </div>
         )}
 
@@ -194,9 +194,10 @@ return users.map(u => <UserCard user={u} />);`}</code>
                   key={user.id}
                   style={{
                     padding: '20px',
-                    backgroundColor: '#0d1117',
+                    backgroundColor: 'var(--code-bg)',
                     borderRadius: '8px',
-                    border: '1px solid #30363d'
+                    border: '1px solid var(--border-color)',
+                    transition: 'background-color 0.3s ease, border-color 0.3s ease'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', marginBottom: '12px' }}>
@@ -204,32 +205,33 @@ return users.map(u => <UserCard user={u} />);`}</code>
                       width: '40px',
                       height: '40px',
                       borderRadius: '50%',
-                      backgroundColor: '#e94560',
+                      backgroundColor: 'var(--accent-color)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       fontWeight: 'bold',
-                      marginRight: '12px'
+                      marginRight: '12px',
+                      color: '#fff'
                     }}>
                       {user.name.charAt(0)}
                     </div>
                     <div>
-                      <div style={{ fontWeight: 'bold', color: '#fff' }}>{user.name}</div>
-                      <div style={{ fontSize: '12px', color: '#a0a0a0' }}>@{user.username}</div>
+                      <div style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>{user.name}</div>
+                      <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>@{user.username}</div>
                     </div>
                   </div>
-                  <div style={{ fontSize: '13px', color: '#c0c0c0' }}>
+                  <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
                     <div style={{ marginBottom: '5px' }}>
-                      <span style={{ color: '#a0a0a0' }}>Email:</span> {user.email}
+                      <span style={{ color: 'var(--text-muted)' }}>Email:</span> {user.email}
                     </div>
                     <div style={{ marginBottom: '5px' }}>
-                      <span style={{ color: '#a0a0a0' }}>Phone:</span> {user.phone}
+                      <span style={{ color: 'var(--text-muted)' }}>Phone:</span> {user.phone}
                     </div>
                     <div style={{ marginBottom: '5px' }}>
-                      <span style={{ color: '#a0a0a0' }}>Company:</span> {user.company.name}
+                      <span style={{ color: 'var(--text-muted)' }}>Company:</span> {user.company.name}
                     </div>
                     <div>
-                      <span style={{ color: '#a0a0a0' }}>Website:</span>{' '}
+                      <span style={{ color: 'var(--text-muted)' }}>Website:</span>{' '}
                       <span style={{ color: '#00d9a0' }}>{user.website}</span>
                     </div>
                   </div>
@@ -243,9 +245,10 @@ return users.map(u => <UserCard user={u} />);`}</code>
           <div style={{
             padding: '40px',
             textAlign: 'center',
-            color: '#a0a0a0',
-            border: '2px dashed #30363d',
-            borderRadius: '8px'
+            color: 'var(--text-muted)',
+            border: '2px dashed var(--border-color)',
+            borderRadius: '8px',
+            transition: 'color 0.3s ease, border-color 0.3s ease'
           }}>
             버튼을 클릭하여 API를 호출해보세요
           </div>

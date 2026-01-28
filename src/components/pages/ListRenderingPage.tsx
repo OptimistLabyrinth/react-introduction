@@ -138,11 +138,12 @@ setUsers(prev =>
               style={{
                 padding: '10px',
                 borderRadius: '6px',
-                border: '1px solid #0f3460',
-                backgroundColor: '#0d1117',
-                color: '#fff',
+                border: '1px solid var(--border-color)',
+                backgroundColor: 'var(--code-bg)',
+                color: 'var(--text-primary)',
                 flex: '1',
-                minWidth: '120px'
+                minWidth: '120px',
+                transition: 'background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease'
               }}
             />
             <input
@@ -153,11 +154,12 @@ setUsers(prev =>
               style={{
                 padding: '10px',
                 borderRadius: '6px',
-                border: '1px solid #0f3460',
-                backgroundColor: '#0d1117',
-                color: '#fff',
+                border: '1px solid var(--border-color)',
+                backgroundColor: 'var(--code-bg)',
+                color: 'var(--text-primary)',
                 flex: '2',
-                minWidth: '180px'
+                minWidth: '180px',
+                transition: 'background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease'
               }}
             />
             <select
@@ -166,10 +168,11 @@ setUsers(prev =>
               style={{
                 padding: '10px',
                 borderRadius: '6px',
-                border: '1px solid #0f3460',
-                backgroundColor: '#0d1117',
-                color: '#fff',
-                minWidth: '100px'
+                border: '1px solid var(--border-color)',
+                backgroundColor: 'var(--code-bg)',
+                color: 'var(--text-primary)',
+                minWidth: '100px',
+                transition: 'background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease'
               }}
             >
               <option value="User">User</option>
@@ -185,12 +188,12 @@ setUsers(prev =>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ backgroundColor: '#0f3460' }}>
-                <th style={{ padding: '12px', textAlign: 'left', color: '#fff' }}>ID</th>
-                <th style={{ padding: '12px', textAlign: 'left', color: '#fff' }}>이름</th>
-                <th style={{ padding: '12px', textAlign: 'left', color: '#fff' }}>이메일</th>
-                <th style={{ padding: '12px', textAlign: 'left', color: '#fff' }}>역할</th>
-                <th style={{ padding: '12px', textAlign: 'center', color: '#fff' }}>삭제</th>
+              <tr style={{ backgroundColor: 'var(--bg-accent)', transition: 'background-color 0.3s ease' }}>
+                <th style={{ padding: '12px', textAlign: 'left', color: 'var(--text-primary)' }}>ID</th>
+                <th style={{ padding: '12px', textAlign: 'left', color: 'var(--text-primary)' }}>이름</th>
+                <th style={{ padding: '12px', textAlign: 'left', color: 'var(--text-primary)' }}>이메일</th>
+                <th style={{ padding: '12px', textAlign: 'left', color: 'var(--text-primary)' }}>역할</th>
+                <th style={{ padding: '12px', textAlign: 'center', color: 'var(--text-primary)' }}>삭제</th>
               </tr>
             </thead>
             <tbody>
@@ -198,15 +201,13 @@ setUsers(prev =>
                 <tr
                   key={user.id}
                   style={{
-                    borderBottom: '1px solid #0f3460',
+                    borderBottom: '1px solid var(--border-color)',
                     transition: 'background-color 0.2s'
                   }}
-                  onMouseEnter={e => e.currentTarget.style.backgroundColor = '#16213e'}
-                  onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}
                 >
-                  <td style={{ padding: '12px', color: '#a0a0a0' }}>{user.id}</td>
-                  <td style={{ padding: '12px', color: '#fff' }}>{user.name}</td>
-                  <td style={{ padding: '12px', color: '#c0c0c0' }}>{user.email}</td>
+                  <td style={{ padding: '12px', color: 'var(--text-muted)' }}>{user.id}</td>
+                  <td style={{ padding: '12px', color: 'var(--text-primary)' }}>{user.name}</td>
+                  <td style={{ padding: '12px', color: 'var(--text-secondary)' }}>{user.email}</td>
                   <td style={{ padding: '12px' }}>
                     <span style={{
                       padding: '4px 12px',
@@ -232,7 +233,7 @@ setUsers(prev =>
               ))}
               {users.length === 0 && (
                 <tr>
-                  <td colSpan={5} style={{ padding: '30px', textAlign: 'center', color: '#a0a0a0' }}>
+                  <td colSpan={5} style={{ padding: '30px', textAlign: 'center', color: 'var(--text-muted)' }}>
                     사용자가 없습니다. 위 폼에서 추가해보세요.
                   </td>
                 </tr>
@@ -241,7 +242,7 @@ setUsers(prev =>
           </table>
         </div>
 
-        <p style={{ marginTop: '15px', color: '#a0a0a0', fontSize: '14px' }}>
+        <p style={{ marginTop: '15px', color: 'var(--text-muted)', fontSize: '14px' }}>
           총 {users.length}명의 사용자
         </p>
       </div>
