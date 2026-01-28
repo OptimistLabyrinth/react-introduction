@@ -1,0 +1,70 @@
+# Prompt 1.1
+# Prompt 1.1
+# Prompt 1.1 - React 기초 개념
+# Prompt 1.1
+# Prompt 1.1
+
+<argument-variables>
+target_folder: ${PROJECT_ROOT} 
+output_filename: ${target_folder}/react-introduction-guide.md 
+</argument-variables>
+
+<purpose>
+Java, JSP, Spring Boot 에만 익숙한 사람들에게 Typescript, React 기초를 소개한다. 
+아래 "request" 영역에서 설명한 내용을 바탕으로 구현 계획을 세운다. 
+</purpose>
+
+<constraints>
+0) refer to ${PROJECT_ROOT}/CLAUDE.md 
+
+1) strongly prevent you from accessing or reading either directories or files which is in location other than ${target_folder} 
+strongly prevent you from accessing or reading directories or files included in ${target_folder}/**/backup 
+allowed to access files outside ${target_folder} only when they are specified in "<references></references>" section 
+</constraints>
+
+<context-1>
+기술 스택 
+프로그래밍 언어: Typescript 
+사용하는 프론트엔드 라이브러리: ReactJS, Axios, React Router Dom 
+</context-1>
+
+<references>
+</references>
+
+<request>
+아래 서술한 기능 목록을 React 앱으로 구현 
+하나의 항목 당 하나의 페이지로 구현 
+해당 기능을 보여줄 수 있는 최적의 예시로 구현해야 한다. 
+
+(0) 아래 1 ~ 7 을 이동할 수 있도록 상단에 탭 목록 제공 
+
+(1) Flux Pattern 설명 (이건 코드가 아니고 이미지와 글로 설명하는 부분) 
+움직이는 SVG 애니메이션으로 구현 
+SVG 그림 구성: 위쪽에는 다이어그램, 아래쪽에는 간단한 설명 
+
+(2) useState 예시 
++, - 버튼 눌러서 count 값이 더하기 빼기 되는 것 보여주기 
+
+(3) setState 를 통하지 않고 state 에 바로 assign 하면 렌더링 되지 않는 예시 
+
+(4) List 렌더링 예시 
+state 에는 JSON 배열 데이터 
+
+(5) React 리렌더링 조건 설명 (이건 코드가 아니고 이미지와 글로 설명하는 부분) 
+Grand Parent - Parent - Child 관계에서 
+props propagation 에 따라서 
+어느 레벨의 state 가 업데이트 될 뙈, 어떤 컴포넌트들이 렌더링되는지 설명 
+
+(6) Context API 예시 
+global state 예시 
+
+(7) API 응답값으로 UI 변경 
+온라인 상에 공개되어 있는 Open API 또는 open server 사용 
+버튼 클릭 시 API 호출하고 응답값 json body 를 setState 해서 UI 갱신하는 것을 보여준다. 
+
+여기 있는 내용대로 구현 계획을 세워서 ${output_filename} 파일에 저장한다. 
+
+allow create and update ${output_filename} 
+</request>
+
+---
